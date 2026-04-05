@@ -84,7 +84,8 @@ export const HeroSection = () => {
             transition={{ duration: 0.6, ease: 'easeOut' }}
           >
             {/* Logo */}
-            <div className="mb-2 inline-block">
+            {/* Logo and Company Name */}
+            <div className="mb-2 flex items-center gap-3">
               <div 
                 className="rounded-full p-4 shadow-lg"
                 style={{ 
@@ -97,9 +98,12 @@ export const HeroSection = () => {
                 <img 
                   src="/logo.png" 
                   alt="Beautcia Logo" 
-                  className="h-14 w-14 object-contain"
+                  className="h-8 w-8 object-contain"
                 />
               </div>
+              <h2 className="text-3xl font-black text-gray-900">
+                Beaut<span className="text-secondary">cia</span>
+              </h2>
             </div>
 
             {/* Kicker */}

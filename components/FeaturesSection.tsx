@@ -147,7 +147,7 @@ export const FeaturesSection = () => {
 
         {/* Features Grid */}
         <motion.div 
-          className="flex flex-wrap gap-[14px]"
+          className="flex flex-wrap gap-[14px] justify-center"
           style={{ marginTop: '20px' }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
