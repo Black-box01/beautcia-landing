@@ -9,46 +9,31 @@ import { cn } from '@/lib/utils';
 const CUSTOMER_STEPS = [
   {
     step: 1,
-    title: 'Browse & Search',
-    description: 'Explore beauty businesses by category or search for specific services near you',
+    title: 'Find Professionals Near You',
+    description: 'Find any beauty/wellness professional for any service near you',
   },
   {
     step: 2,
-    title: 'Select Services',
-    description: 'Choose your desired services and pick your preferred stylist or professional',
-  },
-  {
-    step: 3,
-    title: 'Choose Time & Location',
-    description: 'Pick a convenient time and decide between home, office, or business visit',
-  },
-  {
-    step: 4,
-    title: 'Confirm & Pay',
-    description: 'Review your appointment details and complete payment securely',
+    title: 'Choose Your Service & Stylist',
+    description: 'Choose any service you want and pick your preferred stylist or professional',
   },
 ];
 
 const BUSINESS_STEPS = [
   {
     step: 1,
-    title: 'Create Profile',
-    description: 'Set up your business profile with photos, services, and pricing information',
+    title: 'Add Your Staff',
+    description: 'Add your staff. Assign tasks easily, no more customers clash',
   },
   {
     step: 2,
-    title: 'Add Services & Staff',
-    description: 'List your services and create profiles for your team members',
+    title: 'Manage Appointments',
+    description: 'Manage your appointment. Never forget your clients appointment again',
   },
   {
     step: 3,
-    title: 'Manage Bookings',
-    description: 'Receive and manage appointments through an intuitive dashboard',
-  },
-  {
-    step: 4,
-    title: 'Grow Your Business',
-    description: 'Attract new customers, build reputation, and expand your reach',
+    title: 'Get New Clients',
+    description: 'Get new clients. Secure your funds (nobody can divert your funds on the Beautcia App)',
   },
 ];
 

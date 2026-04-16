@@ -8,17 +8,17 @@ import { cn } from '@/lib/utils';
 const TESTIMONIALS = [
   {
     id: 1,
+    name: 'Amara Okafor',
+    role: 'Makeup Artist',
+    avatar: 'AO',
+    quote: 'What I love most about the app is that even when I am working, my clients can still book me. They are no longer complaining that they can\'t reach me. I\'m so Happy 😊',
+  },
+  {
+    id: 2,
     name: 'Chioma Johnson',
     role: 'Frequent Customer',
     avatar: 'CJ',
     quote: 'Beautcia has transformed how I book my hair appointments. I can now find top stylists and book instantly without multiple phone calls!',
-  },
-  {
-    id: 2,
-    name: 'Amara Okafor',
-    role: 'Makeup Artist',
-    avatar: 'AO',
-    quote: 'Since joining Beautcia, my bookings have increased by 300%. The platform makes it easy to manage my schedule and reach new clients.',
   },
   {
     id: 3,

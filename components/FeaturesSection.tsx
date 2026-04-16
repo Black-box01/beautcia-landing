@@ -46,7 +46,7 @@ const FEATURES = [
   {
     id: 6,
     title: 'Recurring Bookings',
-    description: 'Set up regular appointments for your ongoing beauty needs',
+    description: 'Book any appointment you want again',
     icon: 'refresh',
     imageAspect: '16:9',
   },

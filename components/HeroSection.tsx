@@ -113,49 +113,56 @@ export const HeroSection = () => {
 
             {/* Headline */}
             <h1 className="text-[44px] md:text-[56px] font-black leading-[50px] md:leading-[64px] text-gray-900">
-              The Digital Infrastructure for Beauty Services
+              Your Beauty/Wellness Partner
             </h1>
 
             {/* Lead Paragraph */}
             <p className="text-[14px] md:text-[16px] font-bold leading-[20px] md:leading-[28px] text-gray-600 max-w-[660px]">
-              Discover, book, and experience premium beauty services at your fingertips. 
-              Connect with top-rated professionals, manage appointments seamlessly, 
-              and grow your beauty business effortlessly.
+              Book any service you want in less than a minute, NO CALLS, NO HIDDEN FEE.
             </p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-[12px]" style={{ marginTop: '20px' }}>
-              <Button size="lg" variant="primary" style={{ padding: '16px 32px', fontSize: '16px' }}>
-                Get Started Free
-              </Button>
-              <Button size="lg" variant="secondary" style={{ padding: '16px 32px', fontSize: '16px' }}>
-                Learn More
-              </Button>
-            </div>
-
-            {/* Social Proof */}
-            <div className="flex items-center gap-[10px]" style={{ marginTop: '20px' }}>
-              <Button size="hero-pill" variant="secondary" style={{ display: 'flex', flexDirection: 'row', gap: '5px', justifyContent: 'center', alignItems: 'center', padding: '10px' }}>
-                500+ Businesses
-              </Button>
-              <Button size="hero-pill" variant="secondary" style={{ display: 'flex', flexDirection: 'row', gap: '5px', justifyContent: 'center', alignItems: 'center', padding: '10px' }}>
-                10K+ Users
-              </Button>
-              <Button size="hero-icon" variant="secondary" aria-label="Facebook">
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            {/* Download Buttons */}
+            <div className="flex flex-wrap gap-[20px]" style={{ marginTop: '32px' }}>
+              <a 
+                href="https://play.google.com/store/apps/details?id=com.yeka1.beautcia"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 px-10 py-6 rounded-2xl font-bold text-[16px] transition-all duration-300 hover:scale-105 hover:shadow-2xl border-2 border-gray-300"
+                style={{ 
+                  backgroundColor: '#FFFFFF',
+                  color: '#000000',
+                  boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15)',
+                  padding: '10px'
+                }}
+              >
+                <svg className="w-9 h-9" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302a1 1 0 010 1.38l-2.302 2.302L15.396 12l2.302-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302L5.864 2.658z"/>
                 </svg>
-              </Button>
-              <Button size="hero-icon" variant="secondary" aria-label="Instagram">
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                <div className="flex flex-col items-start">
+                  <span className="text-[11px] font-medium">GET IT ON</span>
+                  <span className="text-[20px] font-bold leading-tight">Google Play</span>
+                </div>
+              </a>
+              <a 
+                href="https://apps.apple.com/us/app/beautcia/id6754828178"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-4 px-10 py-6 rounded-2xl font-bold text-[16px] transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+                style={{ 
+                  backgroundColor: '#B28B53',
+                  color: '#FFFFFF',
+                  boxShadow: '0 8px 24px rgba(178, 139, 83, 0.4)',
+                  padding: '10px'
+                }}
+              >
+                <svg className="w-9 h-9" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
                 </svg>
-              </Button>
-              <Button size="hero-icon" variant="secondary" aria-label="Twitter">
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </Button>
+                <div className="flex flex-col items-start">
+                  <span className="text-[11px] font-medium">Download on the</span>
+                  <span className="text-[20px] font-bold leading-tight">App Store</span>
+                </div>
+              </a>
             </div>
           </motion.div>
 
