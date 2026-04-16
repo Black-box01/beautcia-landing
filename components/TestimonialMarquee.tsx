@@ -11,6 +11,7 @@ const TESTIMONIALS = [
     name: 'Amara Okafor',
     role: 'Makeup Artist',
     avatar: 'AO',
+    rating: 5,
     quote: 'What I love most about the app is that even when I am working, my clients can still book me. They are no longer complaining that they can\'t reach me. I\'m so Happy 😊',
   },
   {
@@ -18,6 +19,7 @@ const TESTIMONIALS = [
     name: 'Chioma Johnson',
     role: 'Frequent Customer',
     avatar: 'CJ',
+    rating: 4,
     quote: 'Beautcia has transformed how I book my hair appointments. I can now find top stylists and book instantly without multiple phone calls!',
   },
   {
@@ -25,6 +27,7 @@ const TESTIMONIALS = [
     name: 'Fatima Ibrahim',
     role: 'Salon Owner',
     avatar: 'FI',
+    rating: 5,
     quote: 'The recurring appointment feature is a game-changer for my regular clients. It saves time and ensures consistent bookings every week.',
   },
   {
@@ -32,6 +35,7 @@ const TESTIMONIALS = [
     name: 'Blessing Eze',
     role: 'Nail Technician',
     avatar: 'BE',
+    rating: 4,
     quote: 'I love the flexibility of offering home services. Beautcia handles the booking and payment, so I can focus on delivering great service.',
   },
   {
@@ -39,6 +43,7 @@ const TESTIMONIALS = [
     name: 'Zainab Mohammed',
     role: 'Customer',
     avatar: 'ZM',
+    rating: 5,
     quote: 'Finding reliable beauty professionals near me used to be stressful. Now I can read reviews, compare prices, and book with confidence.',
   },
   {
@@ -46,6 +51,7 @@ const TESTIMONIALS = [
     name: 'Ngozi Adeleke',
     role: 'Spa Manager',
     avatar: 'NA',
+    rating: 4,
     quote: 'The analytics dashboard helps me understand peak times and popular services. We\'ve optimized our staffing and increased revenue significantly.',
   },
 ];
@@ -138,7 +144,7 @@ export const TestimonialMarquee = () => {
                     {[1, 2, 3, 4, 5].map((star) => (
                       <svg
                         key={star}
-                        className="w-4 h-4 text-yellow-500"
+                        className={`w-4 h-4 ${star <= testimonial.rating ? 'text-yellow-500' : 'text-gray-300'}`}
                         fill="currentColor"
                         viewBox="0 0 20 20"
                       >

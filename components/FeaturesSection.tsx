@@ -200,6 +200,57 @@ export const FeaturesSection = () => {
             </GlassCard>
           ))}
         </motion.div>
+
+        {/* Download Buttons */}
+        <motion.div 
+          className="flex flex-wrap justify-center gap-[20px]"
+          style={{ marginTop: '50px' }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+        >
+          <a 
+            href="https://play.google.com/store/apps/details?id=com.yeka1.beautcia"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 px-10 py-6 rounded-2xl font-bold text-[16px] transition-all duration-300 hover:scale-105 hover:shadow-2xl border-2 border-gray-300"
+            style={{ 
+              backgroundColor: '#FFFFFF',
+              color: '#000000',
+              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.15)',
+                  padding: '10px'
+            }}
+          >
+            <svg className="w-9 h-9" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302a1 1 0 010 1.38l-2.302 2.302L15.396 12l2.302-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302L5.864 2.658z"/>
+            </svg>
+            <div className="flex flex-col items-start">
+              <span className="text-[11px] font-medium">GET IT ON</span>
+              <span className="text-[20px] font-bold leading-tight">Google Play</span>
+            </div>
+          </a>
+          <a 
+            href="https://apps.apple.com/us/app/beautcia/id6754828178"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-4 px-10 py-6 rounded-2xl font-bold text-[16px] transition-all duration-300 hover:scale-105 hover:shadow-2xl"
+            style={{ 
+              backgroundColor: '#B28B53',
+              color: '#FFFFFF',
+              boxShadow: '0 8px 24px rgba(178, 139, 83, 0.4)',
+                  padding: '10px'
+            }}
+          >
+            <svg className="w-9 h-9" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.05 20.28c-.98.95-2.05.88-3.08.4-1.09-.5-2.08-.48-3.24 0-1.44.62-2.2.44-3.06-.4C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+            </svg>
+            <div className="flex flex-col items-start">
+              <span className="text-[11px] font-medium">Download on the</span>
+              <span className="text-[20px] font-bold leading-tight">App Store</span>
+            </div>
+          </a>
+        </motion.div>
       </div>
     </section>
   );
