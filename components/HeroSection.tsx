@@ -113,7 +113,9 @@ export const HeroSection = () => {
 
             {/* Headline */}
             <h1 className="text-[44px] md:text-[56px] font-black leading-[50px] md:leading-[64px] text-gray-900">
-              Your Beauty/Wellness Partner
+              Get Booked Faster
+              <br />
+              <span className="text-secondary">Find trusted beauty professionals easily</span>
             </h1>
 
             {/* Lead Paragraph */}
