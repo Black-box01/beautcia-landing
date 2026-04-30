@@ -9,11 +9,11 @@ import { Briefcase, Users } from 'lucide-react';
 
 // Sample preview images - using carousel images from public folder
 const PREVIEW_IMAGES = [
-  { id: 1, title: 'Hair Services', image: '/carousel/1.png' },
-  { id: 2, title: 'Makeup Artists', image: '/carousel/2.png' },
-  { id: 3, title: 'Nail Salons', image: '/carousel/3.png' },
-  { id: 4, title: 'Skincare', image: '/carousel/4.png' },
-  { id: 5, title: 'Spa Services', image: '/carousel/5.png' },
+  { id: 1, title: '', image: '/carousel/1.png' },
+  { id: 2, title: '', image: '/carousel/2.png' },
+  { id: 3, title: '', image: '/carousel/3.png' },
+  { id: 4, title: '', image: '/carousel/4.png' },
+  { id: 5, title: '', image: '/carousel/5.png' },
 ];
 
 /**
