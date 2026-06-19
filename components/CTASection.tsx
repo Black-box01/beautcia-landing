@@ -38,9 +38,9 @@ export const CTASection = () => {
         >
           <div className="flex justify-center mb-[50px]">
             <SectionHeader
-              kicker="Get Started"
-              title="Ready to Transform Your Beauty Experience?"
-              subtitle="For beauticians, Customers book you, Pay you (even before they show up, no stories), also manage your staff monitor all payments, we only charge you a token when you get a client from the app."
+              kicker="Start Getting Paid Today"
+              title="Whether you are a makeup artist, hair stylist, nail tech, lash tech, brow artist, esthetician, massage therapist, spa worker, wellness professional, mobile beautician, salon owner, student entrepreneur, or you do beauty on the side after your 9 to 5…"
+              subtitle="Beautcia holds payment before every appointment. No more losing money to no-shows. Get booked, get paid, and grow your business—all in ONE app. We only charge a 10% platform fee when you get paid. No monthly subscription. No hidden charges."
             />
           </div>
 

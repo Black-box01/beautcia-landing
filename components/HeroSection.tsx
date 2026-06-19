@@ -108,19 +108,19 @@ export const HeroSection = () => {
 
             {/* Kicker */}
             <span className="text-[12px] font-black uppercase tracking-[1.2px] text-secondary">
-              SaaS for Beauty & Wellness
+              Get Paid Before Your Clients Even Show Up
             </span>
 
             {/* Headline */}
             <h1 className="text-[44px] md:text-[56px] font-black leading-[50px] md:leading-[64px] text-gray-900">
-              Get Booked Faster
+              Stop Losing Money
               <br />
-              <span className="text-secondary">Find trusted beauty professionals easily</span>
+              <span className="text-secondary">to No-Shows & Cancellations</span>
             </h1>
 
             {/* Lead Paragraph */}
             <p className="text-[14px] md:text-[16px] font-bold leading-[20px] md:leading-[28px] text-gray-600 max-w-[660px]">
-              Book any service you want in less than a minute, NO CALLS, NO HIDDEN FEE.
+              Beautcia holds payment before every appointment so your money is always protected. Get booked, get paid, and let new customers find you— all in ONE app.
             </p>
 
             {/* Download Buttons */}
@@ -188,7 +188,7 @@ export const HeroSection = () => {
               
               {/* Quote */}
               <p className="text-sm font-bold leading-relaxed text-gray-800 mb-4 italic">
-                "What I love most about the app is that even when I am working, my clients can still book me. They are no longer complaining that they can't reach me. I'm so Happy 😊"
+                "Before Beautcia I was losing at least two bookings a week. Now my customers pay before I even pick up my kit. I have not had a no-show since I joined."
               </p>
               
               {/* Author */}
@@ -197,8 +197,8 @@ export const HeroSection = () => {
                   AO
                 </div>
                 <div>
-                  <p className="text-sm font-black text-gray-900">Amara Okafor</p>
-                  <p className="text-xs font-bold text-gray-600">Makeup Artist</p>
+                  <p className="text-sm font-black text-gray-900">Amara O.</p>
+                  <p className="text-xs font-bold text-gray-600">Makeup Artist, Lagos</p>
                 </div>
               </div>
             </div>

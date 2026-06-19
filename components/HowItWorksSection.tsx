@@ -6,34 +6,21 @@ import { GlassCard, SectionHeader, GradientBlob } from '@/components/ui';
 import { gradients } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 
-const CUSTOMER_STEPS = [
+const VENDOR_STEPS = [
   {
     step: 1,
-    title: 'Find Professionals Near You',
-    description: 'Find any beauty/wellness professional for any service near you',
+    title: 'Sign Up and Get Listed',
+    description: 'Set up your profile in minutes. Add your services, your prices, and when you are available. New customers can find and book you directly on the app.',
   },
   {
     step: 2,
-    title: 'Choose Your Service & Stylist',
-    description: 'Choose any service you want and pick your preferred stylist or professional',
-  },
-];
-
-const BUSINESS_STEPS = [
-  {
-    step: 1,
-    title: 'Add Your Staff',
-    description: 'Add your staff. Assign tasks easily, no more customers clash',
-  },
-  {
-    step: 2,
-    title: 'Manage Appointments',
-    description: 'Manage your appointment. Never forget your clients appointment again',
+    title: 'Your Customer Pays Before the Appointment',
+    description: 'When someone books you on Beautcia they pay before the appointment is confirmed. No payment. No confirmed booking. Simple. We charge a 10% platform fee per transaction.',
   },
   {
     step: 3,
-    title: 'Get New Clients',
-    description: 'Get new clients. Secure your funds (nobody can divert your funds on the Beautcia App)',
+    title: 'Do Your Work and Get Paid',
+    description: 'Deliver your service. The moment it is done Beautcia sends the money straight to you. No more sending account numbers. No more "I\'ll send it later." No more checking your bank app every five minutes.',
   },
 ];
 
@@ -41,39 +28,56 @@ interface StepCardProps {
   step: number;
   title: string;
   description: string;
+  index?: number;
   isMobile?: boolean;
 }
 
-const StepCard = ({ step, title, description, isMobile }: StepCardProps) => (
+const StepCard = ({ step, title, description, index = 0, isMobile }: StepCardProps) => (
   <motion.div
-    className={cn(
-      'flex gap-[14px]',
-      isMobile ? 'flex-col' : 'flex-row items-start'
-    )}
     initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true, margin: '-50px' }}
-    transition={{ duration: 0.4, delay: step * 0.1 }}
+    transition={{ duration: 0.4, delay: index * 0.15 }}
+    className="group"
+    style={{
+        padding: '10px'}}
   >
-    {/* Step Badge */}
-    <div className={cn(
-      'w-[28px] h-[28px] rounded-[12px]',
-      'bg-gradient-to-br from-secondary to-accent',
-      'flex items-center justify-center',
-      'flex-shrink-0',
-      isMobile && 'self-start'
-    )}>
-      <span className="text-[12px] font-black text-white">{step}</span>
-    </div>
+    <div 
+      className={cn(
+        'relative rounded-2xl border border-gray-200/50 bg-white/60 backdrop-blur-sm p-6 transition-all duration-300 hover:shadow-xl hover:border-secondary/30',
+        isMobile ? 'flex flex-col gap-4' : 'flex items-start gap-5'
+      )}
+      style={{
+        boxShadow: '0 4px 16px rgba(0, 0, 0, 0.04)',
+        gap: '1rem',
+        padding: '10px',
+        justifyContent: 'center',
+        alignItems: 'center',
+      }}
+    >
+      {/* Step Badge */}
+      <div 
+        className={cn(
+          'w-14 h-14 rounded-2xl flex-shrink-0 flex items-center justify-center transition-all duration-300 group-hover:scale-110',
+          isMobile && 'self-start'
+        )}
+        style={{
+          background: 'linear-gradient(135deg, #B28B53 0%, #D4A574 100%)',
+          boxShadow: '0 6px 20px rgba(178, 139, 83, 0.25)',
+        }}
+      >
+        <span className="text-xl font-black text-white">{step}</span>
+      </div>
 
-    {/* Content */}
-    <div className="flex-1">
-      <h3 className="text-[14px] font-black text-gray-900 mb-2">
-        {title}
-      </h3>
-      <p className="text-[12px] font-bold leading-[16px] text-gray-600">
-        {description}
-      </p>
+      {/* Content */}
+      <div className="flex-1">
+        <h3 className="text-lg font-black text-gray-900 mb-2 group-hover:text-secondary transition-colors duration-300">
+          {title}
+        </h3>
+        <p className="text-sm font-semibold leading-relaxed text-gray-600">
+          {description}
+        </p>
+      </div>
     </div>
   </motion.div>
 );
@@ -82,7 +86,7 @@ export const HowItWorksSection = () => {
   return (
     <section 
       className="relative overflow-hidden"
-      style={{ padding: '50px' }}
+      style={{ padding: '80px 24px' }}
     >
       {/* Background Gradient */}
       <div 
@@ -105,63 +109,49 @@ export const HowItWorksSection = () => {
       />
 
       <div className="mx-auto relative z-10" style={{ maxWidth: '1200px' }}>
-        <div className="flex justify-center mb-[40px]">
+        <div className="flex justify-center mb-[60px]">
           <SectionHeader
             kicker="How It Works"
-            title="Simple & Straightforward"
-            subtitle="Get started in minutes whether you're a customer or business owner"
+            title="Here is How Beautcia Works"
+            subtitle="Get paid before your clients even show up in 3 simple steps"
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-[50px]" style={{ marginTop: '20px' }}>
-          {/* For Customers */}
+        <div className="flex justify-center" style={{ marginTop: '20px' }}>
+          {/* For Vendors Only */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <GlassCard className="h-full" style={{ padding: '24px' }}>
-              <div className="flex items-center gap-3 mb-6 justify-center">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center">
-                  <svg className="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            <div 
+              className="max-w-[900px] rounded-3xl border border-gray-200/50 bg-white/80 backdrop-blur-sm p-8 md:p-12"
+              style={{ boxShadow: '0 8px 32px rgba(0, 0, 0, 0.08)', padding: '20px' }}
+            >
+              {/* Header */}
+              <div className="flex items-center gap-4 mb-10 justify-center">
+                <div 
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center"
+                  style={{
+                    background: 'linear-gradient(135deg, #B28B53 0%, #D4A574 100%)',
+                    boxShadow: '0 8px 24px rgba(178, 139, 83, 0.3)',
+                  }}
+                >
+                  <svg className="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
                   </svg>
                 </div>
-                <h3 className="text-[18px] font-black text-gray-900">For Customers</h3>
+                <h3 className="text-2xl md:text-3xl font-black text-gray-900">For Beauty Professionals</h3>
               </div>
 
+              {/* Steps */}
               <div className="space-y-6">
-                {CUSTOMER_STEPS.map((item) => (
-                  <StepCard key={item.step} {...item} />
+                {VENDOR_STEPS.map((item, index) => (
+                  <StepCard key={item.step} {...item} index={index} />
                 ))}
               </div>
-            </GlassCard>
-          </motion.div>
-
-          {/* For Business Owners */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <GlassCard className="h-full" style={{ padding: '24px' }}>
-              <div className="flex items-center gap-3 mb-6 justify-center">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center">
-                  <svg className="w-6 h-6 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-1 0h-1m-2-1h-4m-2 0h-2m-4 0H5m14 0h-2m-2 0h-2m-2 0H9m-2 0H7m-2 0H5m14 0a2 2 0 01-2 2H7a2 2 0 01-2-2" />
-                  </svg>
-                </div>
-                <h3 className="text-[18px] font-black text-gray-900">For Businesses</h3>
-              </div>
-
-              <div className="space-y-6">
-                {BUSINESS_STEPS.map((item) => (
-                  <StepCard key={item.step} {...item} />
-                ))}
-              </div>
-            </GlassCard>
+            </div>
           </motion.div>
         </div>
       </div>

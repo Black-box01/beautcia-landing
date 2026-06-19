@@ -8,51 +8,51 @@ import { cn } from '@/lib/utils';
 const TESTIMONIALS = [
   {
     id: 1,
-    name: 'Amara Okafor',
-    role: 'Makeup Artist',
+    name: 'Amara O.',
+    role: 'Makeup Artist, Lagos',
     avatar: 'AO',
     rating: 5,
-    quote: 'What I love most about the app is that even when I am working, my clients can still book me. They are no longer complaining that they can\'t reach me. I\'m so Happy 😊',
+    quote: 'Before Beautcia I was losing at least two bookings a week. Now my customers pay before I even pick up my kit. I have not had a no-show since I joined.',
   },
   {
     id: 2,
-    name: 'Chioma Johnson',
-    role: 'Frequent Customer',
-    avatar: 'CJ',
-    rating: 4,
-    quote: 'Beautcia has transformed how I book my hair appointments. I can now find top stylists and book instantly without multiple phone calls!',
+    name: 'Chisom N.',
+    role: 'Nail Technician, Port Harcourt',
+    avatar: 'CN',
+    rating: 5,
+    quote: 'My DMs were everywhere before. Now everything is in one place and my customers actually show up because they already paid.',
   },
   {
     id: 3,
-    name: 'Fatima Ibrahim',
-    role: 'Salon Owner',
-    avatar: 'FI',
+    name: 'Blessing A.',
+    role: 'Hair Stylist, Abuja',
+    avatar: 'BA',
     rating: 5,
-    quote: 'The recurring appointment feature is a game-changer for my regular clients. It saves time and ensures consistent bookings every week.',
+    quote: 'I was sceptical at first. But the verification was quick and now new customers find me on the app every week without me doing anything extra.',
   },
   {
     id: 4,
-    name: 'Blessing Eze',
-    role: 'Nail Technician',
-    avatar: 'BE',
-    rating: 4,
-    quote: 'I love the flexibility of offering home services. Beautcia handles the booking and payment, so I can focus on delivering great service.',
+    name: 'Fatima I.',
+    role: 'Salon Owner, Kano',
+    avatar: 'FI',
+    rating: 5,
+    quote: 'The no-show protection is a game-changer. If a client doesn\'t show up, I still get paid for my time. Beautcia makes sure my time means something.',
   },
   {
     id: 5,
-    name: 'Zainab Mohammed',
-    role: 'Customer',
-    avatar: 'ZM',
+    name: 'Ngozi E.',
+    role: 'Lash Technician, Lagos',
+    avatar: 'NE',
     rating: 5,
-    quote: 'Finding reliable beauty professionals near me used to be stressful. Now I can read reviews, compare prices, and book with confidence.',
+    quote: 'I love that Beautcia handles all the payments automatically. No more chasing clients for money or sending account numbers. The money comes straight to me.',
   },
   {
     id: 6,
-    name: 'Ngozi Adeleke',
-    role: 'Spa Manager',
-    avatar: 'NA',
-    rating: 4,
-    quote: 'The analytics dashboard helps me understand peak times and popular services. We\'ve optimized our staffing and increased revenue significantly.',
+    name: 'Zainab M.',
+    role: 'Esthetician, Abuja',
+    avatar: 'ZM',
+    rating: 5,
+    quote: 'As someone who does beauty on the side after my 9 to 5, Beautcia has been perfect. I get booked while I am at work and my clients pay upfront.',
   },
 ];
 
@@ -77,8 +77,8 @@ export const TestimonialMarquee = () => {
         <div className="flex justify-center mb-[40px]">
           <SectionHeader
             kicker="Testimonials"
-            title="Loved by Thousands"
-            subtitle="See what our customers and business partners are saying"
+            title="What Beauty Business Owners Are Saying"
+            subtitle="Real stories from real beauty professionals who get paid with Beautcia"
           />
         </div>
 

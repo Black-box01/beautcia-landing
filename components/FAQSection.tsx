@@ -7,28 +7,28 @@ import { cn } from '@/lib/utils';
 
 const FAQS = [
   {
-    question: 'How do I book an appointment?',
-    answer: 'Simply browse businesses by category or search for specific services. Select your desired service, choose a staff member if applicable, pick a time and location, then confirm and pay. The entire process takes less than 2 minutes!',
+    question: 'How does the payment system work?',
+    answer: 'When a customer books you on Beautcia, they pay upfront before the appointment is confirmed. Beautcia holds the payment securely. After you deliver the service, the money is sent straight to you. We only charge a 10% platform fee per transaction. No monthly subscription, no hidden charges.',
   },
   {
-    question: 'Can I choose my service provider?',
-    answer: 'Absolutely! You can view profiles of different stylists and professionals, see their ratings and reviews, and choose the one that best fits your needs. You can also request a specific professional when booking.',
+    question: 'What happens if a customer doesn\'t show up?',
+    answer: 'If the customer doesn\'t show up, the payment stays held by Beautcia. They have 72 hours to agree on a reschedule date with you. If no reschedule is agreed within 72 hours, the money comes to you. No automatic refund to the customer. No money disappearing. Your time was blocked, your slot was taken - Beautcia makes sure that means something.',
   },
   {
-    question: 'What payment methods are accepted?',
-    answer: 'We accept payments via Flutterwave (supporting all major cards and bank transfers) and you can also use your Beautcia wallet balance. All transactions are secure and encrypted.',
+    question: 'How much does Beautcia charge?',
+    answer: 'Beautcia charges a 10% platform fee per transaction. That\'s it. No monthly subscription, no setup fees, no hidden charges. You only pay when you get paid. For example, if you earn ₦10,000 from a booking, Beautcia keeps ₦1,000 and sends you ₦9,000.',
   },
   {
-    question: 'How do I become a business owner on Beautcia?',
-    answer: 'Sign up for a business account, complete your profile with verification documents, add your services and pricing, upload photos of your work, and start accepting bookings. Our team will verify your business within 24-48 hours.',
+    question: 'How do I get started on Beautcia?',
+    answer: 'It\'s simple! Download the app, sign up for a business account, complete your profile with verification documents, add your services and pricing, upload photos of your work, and start accepting bookings. Our team will verify your business within 24-48 hours. New customers can find and book you directly on the app.',
   },
   {
-    question: 'Can I reschedule or cancel appointments?',
-    answer: 'Yes, you can reschedule or cancel appointments from your dashboard. Please note that cancellation policies vary by business, so check the specific terms when booking. Late cancellations may incur fees.',
+    question: 'Can I manage my staff on Beautcia?',
+    answer: 'Yes! You can add your staff members, assign tasks easily, and avoid customer scheduling clashes. Manage all your appointments, track payments, and monitor your business performance - all from one place.',
   },
   {
-    question: 'Is there a referral program?',
-    answer: 'Yes! Share your unique referral code with friends and family. When they sign up and complete their first booking, you both receive credits in your Beautcia wallets that can be used for future appointments.',
+    question: 'How do I get paid?',
+    answer: 'After you complete a service, Beautcia automatically sends the money to your wallet. From there, you can withdraw to your bank account. No more sending account numbers to clients, no more "I\'ll send it later," no more checking your bank app every five minutes.',
   },
 ];
 
@@ -88,8 +88,8 @@ export const FAQSection = () => {
         <div className="flex justify-center mb-[40px]">
           <SectionHeader
             kicker="FAQ"
-            title="Common Questions"
-            subtitle="Everything you need to know about Beautcia"
+            title="Common Questions from Beauty Professionals"
+            subtitle="Everything you need to know about getting paid with Beautcia"
           />
         </div>
 

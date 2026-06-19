@@ -3,109 +3,107 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { GlassCard, SectionHeader, GradientBlob } from '@/components/ui';
-import { gradients, components } from '@/lib/constants';
-import { cn } from '@/lib/utils';
+import { SectionHeader, GradientBlob } from '@/components/ui';
+import { gradients } from '@/lib/constants';
 
 const FEATURES = [
   {
     id: 1,
-    title: 'Browse by Category',
-    description: 'Explore 26+ service categories from Hair & Makeup to Nails, Skincare, and more',
-    icon: 'grid',
+    title: 'Get Paid Upfront',
+    description: 'Customers pay before the appointment. No payment, no confirmed booking. Simple.',
+    icon: 'credit-card',
     imageAspect: '16:9',
   },
   {
     id: 2,
-    title: 'Book Appointments',
-    description: 'Schedule services instantly with real-time availability and confirmation',
-    icon: 'calendar',
+    title: 'No-Show Protection',
+    description: 'If they don\'t show up, you still get paid. Payment is held securely by Beautcia.',
+    icon: 'shield',
     imageAspect: '3:2',
   },
   {
     id: 3,
-    title: 'Choose Location',
-    description: 'Get services at your home, office, or visit the business location',
-    icon: 'location',
+    title: 'Instant Payouts',
+    description: 'The moment the service is done, Beautcia sends the money straight to you.',
+    icon: 'zap',
     imageAspect: '16:9',
   },
   {
     id: 4,
-    title: 'Select Your Stylist',
-    description: 'Choose from verified professionals with ratings and reviews',
+    title: 'Get Discovered',
+    description: 'New customers can find and book you directly on the app. No marketing needed.',
     icon: 'users',
     imageAspect: '9:16',
   },
   {
     id: 5,
-    title: 'Secure Payments',
-    description: 'Pay safely with Flutterwave or use your Beautcia wallet balance',
-    icon: 'credit-card',
+    title: 'Manage Your Business',
+    description: 'Add your services, set your prices, and manage your availability in minutes.',
+    icon: 'settings',
     imageAspect: '3:2',
   },
   {
     id: 6,
-    title: 'Recurring Bookings',
-    description: 'Book any appointment you want again',
-    icon: 'refresh',
+    title: 'Staff Management',
+    description: 'Add your staff, assign tasks easily, and avoid customer scheduling clashes.',
+    icon: 'briefcase',
     imageAspect: '16:9',
   },
   {
     id: 7,
     title: 'Real-time Chat',
-    description: 'Communicate directly with businesses for special requests',
+    description: 'Communicate directly with customers for special requests and coordination.',
     icon: 'message',
     imageAspect: '3:2',
   },
   {
     id: 8,
     title: 'Reviews & Ratings',
-    description: 'Read authentic reviews and rate your own experiences',
+    description: 'Build your reputation with authentic reviews from real customers.',
     icon: 'star',
     imageAspect: '16:9',
   },
 ];
 
 const ICONS: Record<string, React.ReactNode> = {
-  grid: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+  'credit-card': (
+    <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" />
     </svg>
   ),
-  calendar: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+  shield: (
+    <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
     </svg>
   ),
-  location: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+  zap: (
+    <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
     </svg>
   ),
   users: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+    <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
     </svg>
   ),
-  'credit-card': (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+  settings: (
+    <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
     </svg>
   ),
-  refresh: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+  briefcase: (
+    <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0M12 12.75h.008v.008H12v-.008z" />
     </svg>
   ),
   message: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 01-.825-.242m9.345-8.334a2.126 2.126 0 00-.476-.095 48.64 48.64 0 00-8.048 0c-1.186.061-2.158.842-2.45 1.892m9.345-8.334a2.126 2.126 0 01.476.095 48.6 48.6 0 018.048 0c1.131.061 2.104.842 2.396 1.892M12 12.75h.008v.008H12v-.008z" />
     </svg>
   ),
   star: (
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+    <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" />
     </svg>
   ),
 };
@@ -140,64 +138,97 @@ export const FeaturesSection = () => {
         <div className="flex justify-center mb-[40px]">
           <SectionHeader
             kicker="Features"
-            title="Everything You Need"
-            subtitle="Discover powerful features designed for both customers and beauty professionals"
+            title="Everything You Need to Get Paid & Grow"
+            subtitle="Powerful features designed specifically for beauty professionals and business owners"
           />
         </div>
 
         {/* Features Grid */}
         <motion.div 
-          className="flex flex-wrap gap-[14px] justify-center"
-          style={{ marginTop: '20px' }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          style={{ marginTop: '40px' }}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           {FEATURES.map((feature, index) => (
-            <GlassCard
+            <motion.div
               key={feature.id}
-              className={cn(
-                'flex-1 min-w-[320px] max-w-[420px]',
-                'flex flex-col gap-[12px] items-center text-center'
-              )}
-              hover
-              style={{ padding: '24px' }}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: index * 0.1 }}
+              whileHover={{ y: -8, transition: { duration: 0.2 } }}
             >
-              {/* Icon */}
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-secondary/20 to-accent/20 flex items-center justify-center text-secondary">
-                {ICONS[feature.icon]}
-              </div>
-
-              {/* Content */}
-              <div className="flex-1">
-                <h3 className="text-[14px] font-black text-gray-900 mb-2">
-                  {feature.title}
-                </h3>
-                <p className="text-[13px] font-bold leading-[18px] text-gray-600">
-                  {feature.description}
-                </p>
-              </div>
-
-              {/* Preview Image Placeholder */}
-              <div className="rounded-[20px] border border-gray-200 p-[8px] overflow-hidden w-full" style={{ marginTop: '20px' }}>
-                <div 
-                  className="w-full bg-gradient-to-br from-secondary/10 to-accent/10 rounded-[12px] overflow-hidden"
-                  style={{
-                    height: feature.imageAspect === '16:9' ? '118px' : feature.imageAspect === '9:16' ? '180px' : '92px',
-                  }}
-                >
-                  <div className="w-full h-full flex items-center justify-center">
-                    <div className="text-center p-4">
-                      <div className="w-12 h-12 mx-auto mb-2 rounded-lg bg-white/30 backdrop-blur-sm flex items-center justify-center">
-                        {ICONS[feature.icon]}
-                      </div>
-                      <p className="text-xs font-bold text-gray-600">{feature.title}</p>
+              <div
+                className="relative h-full rounded-2xl border border-gray-200/50 bg-white/80 backdrop-blur-sm p-6 transition-all duration-300 hover:shadow-2xl hover:border-secondary/30 group"
+                style={{
+                  boxShadow: '0 4px 20px rgba(0, 0, 0, 0.06)',
+                  padding: '20px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+              >
+                <div style={{ 
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  width: '100%'
+                }}>
+                {/* Icon with Premium Gradient */}
+                <div className="relative mb-5" style={{
+                  display: 'flex',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                      paddingBottom: '10px'
+                }}>
+                  <div 
+                    className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg"
+                    style={{
+                      background: 'linear-gradient(135deg, #B28B53 0%, #D4A574 100%)',
+                      boxShadow: '0 8px 24px rgba(178, 139, 83, 0.25)',
+                      display: 'flex',
+                      justifyContent: 'center',
+                      alignItems: 'center'
+                    }}
+                  >
+                    <div className="text-white">
+                      {ICONS[feature.icon]}
                     </div>
                   </div>
+                  {/* Subtle glow effect */}
+                  <div 
+                    className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl"
+                    style={{
+                      // background: 'linear-gradient(135deg, #B28B53 0%, #D4A574 100%)',
+                      transform: 'scale(1.2)',
+                      zIndex: -1,
+                    }}
+                  />
                 </div>
+
+                {/* Content */}
+                <h3 className="text-lg font-black text-gray-900 mb-3 group-hover:text-secondary transition-colors duration-300">
+                  {feature.title}
+                </h3>
+                <p className="text-sm font-semibold leading-relaxed text-gray-600">
+                  {feature.description}
+                </p>
+                </div>
+
+                {/* Decorative bottom accent */}
+                <div 
+                  className="absolute bottom-0 left-0 right-0 h-1 rounded-b-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  style={{
+                    background: 'linear-gradient(90deg, #B28B53 0%, #D4A574 50%, #B28B53 100%)',
+                  }}
+                />
               </div>
-            </GlassCard>
+            </motion.div>
           ))}
         </motion.div>
 

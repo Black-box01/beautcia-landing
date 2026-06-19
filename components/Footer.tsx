@@ -80,8 +80,7 @@ export const Footer = () => {
                 </h2>
               </Link>
               <p className="text-sm text-gray-600 leading-relaxed mb-4 max-w-sm">
-                The digital infrastructure for beauty services. Connect with top-rated professionals, 
-                manage appointments seamlessly, and grow your beauty business effortlessly.
+                Get paid before your clients even show up. Beautcia holds payment before every appointment so your money is always protected. The digital infrastructure for beauty professionals.
               </p>
             </motion.div>
           </div>
@@ -227,11 +226,11 @@ export const Footer = () => {
                 </p>
                 
                 <p>
-                  It also allows people who love taking care of themselves to find and book any beauty or wellness service of their choice in less than a minute, no need for calls and DMs.
+                  We hold payment before every appointment so your money is always protected. If a client doesn't show up, you still get paid. No more losing money to no-shows and cancellations.
                 </p>
                 
                 <p className="font-bold text-gray-900">
-                  You book, pay and show up confidently.
+                  Get booked, get paid, and let new customers find you—all in ONE app.
                 </p>
               </div>
             </motion.div>

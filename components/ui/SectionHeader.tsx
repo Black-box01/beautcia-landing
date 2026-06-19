@@ -46,9 +46,9 @@ export const SectionHeader = ({
       {/* Title with Accent Bar */}
       <h2 className="text-[22px] font-black text-gray-900">
         {title}
-        {/* Decorative Accent Bar */}
-        <div className="mt-[8px] h-[3px] w-[140px] rounded-full bg-gradient-to-r from-accent to-cyan-400" style={{marginLeft: '30px'}}/>
       </h2>
+      {/* Decorative Accent Bar */}
+      <div className="mt-[8px] h-[3px] w-[140px] rounded-full bg-gradient-to-r from-secondary to-accent mx-auto" />
       
       {/* Subtitle */}
       {subtitle && (
