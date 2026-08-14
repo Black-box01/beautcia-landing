@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GlassCard, SectionHeader } from '@/components/ui';
 import { cn } from '@/lib/utils';
+import { fetchFAQsClient } from '@/lib/cms';
+import type { FAQ } from '@/lib/cms';
 
-const FAQS = [
+const DEFAULT_FAQS: FAQ[] = [
   {
     question: 'How does the payment system work?',
     answer: 'When a customer books you on Beautcia, they pay upfront before the appointment is confirmed. Beautcia holds the payment securely. After you deliver the service, the money is sent straight to you. We only charge a 10% platform fee per transaction. No monthly subscription, no hidden charges.',
@@ -81,6 +83,13 @@ const FAQItem = ({ question, answer, isOpen, onClick }: FAQItemProps) => (
 
 export const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [faqs, setFaqs] = useState<FAQ[]>(DEFAULT_FAQS);
+
+  useEffect(() => {
+    fetchFAQsClient().then((data) => {
+      if (data.length > 0) setFaqs(data);
+    });
+  }, []);
 
   return (
     <section className="relative overflow-hidden" style={{ padding: '50px' }}>
@@ -101,7 +110,7 @@ export const FAQSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          {FAQS.map((faq, index) => (
+          {faqs.map((faq, index) => (
             <div key={index} className="flex-1 min-w-[320px] max-w-[520px]">
               <FAQItem
                 question={faq.question}

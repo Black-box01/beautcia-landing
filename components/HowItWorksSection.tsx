@@ -1,12 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { GlassCard, SectionHeader, GradientBlob } from '@/components/ui';
 import { gradients } from '@/lib/constants';
 import { cn } from '@/lib/utils';
+import { fetchSiteContentClient, mapContentItemsToSteps } from '@/lib/cms';
 
-const VENDOR_STEPS = [
+const DEFAULT_STEPS = [
   {
     step: 1,
     title: 'Sign Up and Get Listed',
@@ -83,6 +84,15 @@ const StepCard = ({ step, title, description, index = 0, isMobile }: StepCardPro
 );
 
 export const HowItWorksSection = () => {
+  const [steps, setSteps] = useState(DEFAULT_STEPS);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      const mapped = mapContentItemsToSteps(content.contentItems['how_it_works']);
+      if (mapped.length > 0) setSteps(mapped);
+    });
+  }, []);
+
   return (
     <section 
       className="relative overflow-hidden"
@@ -147,7 +157,7 @@ export const HowItWorksSection = () => {
 
               {/* Steps */}
               <div className="space-y-6">
-                {VENDOR_STEPS.map((item, index) => (
+                {steps.map((item: any, index: number) => (
                   <StepCard key={item.step} {...item} index={index} />
                 ))}
               </div>

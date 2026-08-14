@@ -1,12 +1,13 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { SectionHeader, GradientBlob } from '@/components/ui';
 import { gradients } from '@/lib/constants';
+import { fetchSiteContentClient, mapContentItems } from '@/lib/cms';
 
-const FEATURES = [
+const DEFAULT_FEATURES = [
   {
     id: 1,
     title: 'Get Paid Upfront',
@@ -109,6 +110,19 @@ const ICONS: Record<string, React.ReactNode> = {
 };
 
 export const FeaturesSection = () => {
+  const [features, setFeatures] = useState(DEFAULT_FEATURES);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      const mapped = mapContentItems(content.contentItems['features']);
+      if (mapped.length > 0) {
+        setFeatures(mapped.map((f, i) => ({
+          ...f,
+          imageAspect: DEFAULT_FEATURES[i]?.imageAspect ?? '16:9',
+        })));
+      }
+    });
+  }, []);
   return (
     <section 
       className="relative overflow-hidden"
@@ -152,7 +166,7 @@ export const FeaturesSection = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          {FEATURES.map((feature, index) => (
+          {features.map((feature: any, index: number) => (
             <motion.div
               key={feature.id}
               initial={{ opacity: 0, y: 20 }}

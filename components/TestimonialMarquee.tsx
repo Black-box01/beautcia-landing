@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { GlassCard, SectionHeader, Button } from '@/components/ui';
 import { cn } from '@/lib/utils';
+import { fetchTestimonialsClient } from '@/lib/cms';
+import type { Testimonial } from '@/lib/cms';
 
-const TESTIMONIALS = [
+const DEFAULT_TESTIMONIALS: Testimonial[] = [
   {
     id: 1,
     name: 'Amara O.',
@@ -62,6 +64,13 @@ const STEP = CARD_WIDTH + GAP;
 
 export const TestimonialMarquee = () => {
   const [offset, setOffset] = useState(0);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(DEFAULT_TESTIMONIALS);
+
+  useEffect(() => {
+    fetchTestimonialsClient().then((data) => {
+      if (data.length > 0) setTestimonials(data);
+    });
+  }, []);
 
   const handlePrev = () => {
     setOffset((prev) => prev + STEP);
@@ -113,7 +122,7 @@ export const TestimonialMarquee = () => {
             style={{ width: 'max-content' }}
           >
             {/* Original Testimonials */}
-            {[...TESTIMONIALS, ...TESTIMONIALS].map((testimonial, index) => (
+            {[...testimonials, ...testimonials].map((testimonial, index) => (
               <div
                 key={`${testimonial.id}-${index}`}
                 className="w-[360px] flex-shrink-0"
