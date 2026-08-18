@@ -259,6 +259,7 @@ export const FeaturesSection = () => {
             href="https://play.google.com/store/apps/details?id=com.yeka1.beautcia"
             target="_blank"
             rel="noopener noreferrer"
+            data-track="features_download_google"
             className="flex items-center gap-4 px-10 py-6 rounded-2xl font-bold text-[16px] transition-all duration-300 hover:scale-105 hover:shadow-2xl border-2 border-gray-300"
             style={{ 
               backgroundColor: '#FFFFFF',

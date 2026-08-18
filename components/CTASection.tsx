@@ -49,6 +49,7 @@ export const CTASection = () => {
               href="https://play.google.com/store/apps/details?id=com.yeka1.beautcia"
               target="_blank"
               rel="noopener noreferrer"
+              data-track="download_google"
               className="flex items-center gap-4 px-12 py-7 rounded-2xl font-bold text-[18px] transition-all duration-300 hover:scale-105 hover:shadow-2xl border-2 border-gray-300"
               style={{ 
                 backgroundColor: '#FFFFFF',
@@ -69,6 +70,7 @@ export const CTASection = () => {
               href="https://apps.apple.com/us/app/beautcia/id6754828178"
               target="_blank"
               rel="noopener noreferrer"
+              data-track="download_apple"
               className="flex items-center gap-4 px-12 py-7 rounded-2xl font-bold text-[18px] transition-all duration-300 hover:scale-105 hover:shadow-2xl"
               style={{ 
                 backgroundColor: '#B28B53',
