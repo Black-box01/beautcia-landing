@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { SectionHeader, GradientBlob } from '@/components/ui';
 import { gradients } from '@/lib/constants';
-import { fetchSiteContentClient, mapContentItems } from '@/lib/cms';
+import { fetchSiteContentClient, mapContentItems, getSettingValue } from '@/lib/cms';
 
 const DEFAULT_FEATURES = [
   {
@@ -111,9 +111,25 @@ const ICONS: Record<string, React.ReactNode> = {
 
 export const FeaturesSection = () => {
   const [features, setFeatures] = useState(DEFAULT_FEATURES);
+  const [header, setHeader] = useState({
+    kicker: 'Features',
+    title: 'Everything You Need to Get Paid & Grow',
+    subtitle: 'Powerful features designed specifically for beauty professionals and business owners',
+  });
 
   useEffect(() => {
     fetchSiteContentClient().then((content) => {
+      // Features header settings
+      const title = getSettingValue(content.settings, 'features', 'title');
+      const description = getSettingValue(content.settings, 'features', 'description');
+      if (title || description) {
+        setHeader((prev) => ({
+          ...prev,
+          title: title || prev.title,
+          subtitle: description || prev.subtitle,
+        }));
+      }
+      // Features content items
       const mapped = mapContentItems(content.contentItems['features']);
       if (mapped.length > 0) {
         setFeatures(mapped.map((f, i) => ({
@@ -151,9 +167,9 @@ export const FeaturesSection = () => {
       <div className="mx-auto relative z-10" style={{ maxWidth: '1200px' }}>
         <div className="flex justify-center mb-[40px]">
           <SectionHeader
-            kicker="Features"
-            title="Everything You Need to Get Paid & Grow"
-            subtitle="Powerful features designed specifically for beauty professionals and business owners"
+            kicker={header.kicker}
+            title={header.title}
+            subtitle={header.subtitle}
           />
         </div>
 

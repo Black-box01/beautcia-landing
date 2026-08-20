@@ -1,11 +1,45 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeader, Button, GradientBlob } from '@/components/ui';
 import { gradients } from '@/lib/constants';
+import { fetchSiteContentClient, getSettingValue } from '@/lib/cms';
+import { captureLead } from '@/lib/tracking';
 
 export const CTASection = () => {
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [header, setHeader] = useState({
+    kicker: 'Start Getting Paid Today',
+    title: 'Whether you are a makeup artist, hair stylist, nail tech, lash tech, brow artist, esthetician, massage therapist, spa worker, wellness professional, mobile beautician, salon owner, student entrepreneur, or you do beauty on the side after your 9 to 5\u2026',
+    subtitle: 'Beautcia holds payment before every appointment. No more losing money to no-shows. Get booked, get paid, and grow your business\u2014all in ONE app. We only charge a 10% platform fee when you get paid. No monthly subscription. No hidden charges.',
+  });
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      const kicker = getSettingValue(content.settings, 'cta', 'kicker');
+      const title = getSettingValue(content.settings, 'cta', 'title');
+      const subtitle = getSettingValue(content.settings, 'cta', 'subtitle');
+      if (kicker || title || subtitle) {
+        setHeader((prev) => ({
+          kicker: kicker || prev.kicker,
+          title: title || prev.title,
+          subtitle: subtitle || prev.subtitle,
+        }));
+      }
+    });
+  }, []);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    captureLead(email);
+    setSubmitted(true);
+    setEmail('');
+    setTimeout(() => setSubmitted(false), 4000);
+  };
+
   return (
     <section className="relative overflow-hidden" style={{ padding: '50px' }}>
       {/* Background Gradient */}
@@ -38,9 +72,9 @@ export const CTASection = () => {
         >
           <div className="flex justify-center mb-[50px]">
             <SectionHeader
-              kicker="Start Getting Paid Today"
-              title="Whether you are a makeup artist, hair stylist, nail tech, lash tech, brow artist, esthetician, massage therapist, spa worker, wellness professional, mobile beautician, salon owner, student entrepreneur, or you do beauty on the side after your 9 to 5…"
-              subtitle="Beautcia holds payment before every appointment. No more losing money to no-shows. Get booked, get paid, and grow your business—all in ONE app. We only charge a 10% platform fee when you get paid. No monthly subscription. No hidden charges."
+              kicker={header.kicker}
+              title={header.title}
+              subtitle={header.subtitle}
             />
           </div>
 
@@ -88,6 +122,66 @@ export const CTASection = () => {
               </div>
             </a>
           </div>
+
+          {/* Email Capture Form */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.3 }}
+            className="w-full flex justify-center"
+            style={{ marginTop: '40px' }}
+          >
+            <div style={{ width: '100%', maxWidth: '500px' }}>
+              {submitted ? (
+                <p style={{ color: '#fff', fontSize: '1rem', fontWeight: 600, textAlign: 'center', padding: '12px 0' }}>
+                  Thank you! We'll be in touch soon.
+                </p>
+              ) : (
+                <>
+                  <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem', textAlign: 'center', marginBottom: '12px' }}>
+                    Enter your email to get started
+                  </p>
+                  <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '10px', width: '100%' }}>
+                    <input
+                      type="email"
+                      placeholder="Enter your email address"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                      style={{
+                        flex: 1,
+                        padding: '14px 18px',
+                        borderRadius: '12px',
+                        border: '1px solid rgba(255,255,255,0.2)',
+                        background: 'rgba(255,255,255,0.1)',
+                        color: '#fff',
+                        fontSize: '0.95rem',
+                        outline: 'none',
+                      }}
+                    />
+                    <button
+                      type="submit"
+                      style={{
+                        padding: '14px 28px',
+                        borderRadius: '12px',
+                        border: 'none',
+                        background: '#B28B53',
+                        color: '#fff',
+                        fontSize: '0.95rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap',
+                        transition: 'all 0.3s',
+                      }}
+                    >
+                      Get Started
+                    </button>
+                  </form>
+                </>
+              )}
+            </div>
+          </motion.div>
         </motion.div>
       </div>
     </section>

@@ -6,6 +6,14 @@ import { SectionHeader, GradientBlob, Button } from '@/components/ui';
 import { animations, components, gradients } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { Briefcase, Users } from 'lucide-react';
+import { fetchSiteContentClient, getSettingValue } from '@/lib/cms';
+
+// Default values matching actual vendor landing content
+const DEFAULTS = {
+  eyebrow: 'Get Paid Before Your Clients Even Show Up',
+  headline: 'Stop Losing Money to No-Shows & Cancellations',
+  lead: 'Beautcia holds payment before every appointment so your money is always protected. Get booked, get paid, and let new customers find you\u2014 all in ONE app.',
+};
 
 // Sample preview images - using carousel images from public folder
 const PREVIEW_IMAGES = [
@@ -23,6 +31,23 @@ const PREVIEW_IMAGES = [
 export const HeroSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFloating, setIsFloating] = useState(true);
+  const [content, setContent] = useState(DEFAULTS);
+
+  // Fetch hero content from CMS
+  useEffect(() => {
+    fetchSiteContentClient().then((c) => {
+      const eyebrow = getSettingValue(c.settings, 'hero', 'eyebrow');
+      const headline = getSettingValue(c.settings, 'hero', 'headline');
+      const lead = getSettingValue(c.settings, 'hero', 'lead');
+      if (eyebrow || headline || lead) {
+        setContent({
+          eyebrow: eyebrow || DEFAULTS.eyebrow,
+          headline: headline || DEFAULTS.headline,
+          lead: lead || DEFAULTS.lead,
+        });
+      }
+    });
+  }, []);
 
   // Auto-advance carousel
   useEffect(() => {
@@ -108,19 +133,24 @@ export const HeroSection = () => {
 
             {/* Kicker */}
             <span className="text-[12px] font-black uppercase tracking-[1.2px] text-secondary">
-              Get Paid Before Your Clients Even Show Up
+              {content.eyebrow}
             </span>
 
             {/* Headline */}
             <h1 className="text-[44px] md:text-[56px] font-black leading-[50px] md:leading-[64px] text-gray-900">
-              Stop Losing Money
-              <br />
-              <span className="text-secondary">to No-Shows & Cancellations</span>
+              {content.headline.includes(' to ') ? (
+                <>
+                  {content.headline.split(' to ')[0]}<br />
+                  <span className="text-secondary">to {content.headline.split(' to ')[1]}</span>
+                </>
+              ) : (
+                content.headline
+              )}
             </h1>
 
             {/* Lead Paragraph */}
             <p className="text-[14px] md:text-[16px] font-bold leading-[20px] md:leading-[28px] text-gray-600 max-w-[660px]">
-              Beautcia holds payment before every appointment so your money is always protected. Get booked, get paid, and let new customers find you— all in ONE app.
+              {content.lead}
             </p>
 
             {/* Download Buttons */}

@@ -5,7 +5,7 @@ import { SITE_ID } from "./api";
 // Shared types
 // ---------------------------------------------------------------------------
 export interface Testimonial {
-  id: number;
+  id: string | number;
   name: string;
   role: string;
   avatar: string;
@@ -41,11 +41,11 @@ export async function fetchTestimonialsClient(): Promise<Testimonial[]> {
     active: "true",
   });
   if (!data || data.length === 0) return [];
-  return data.map((t, i) => ({
-    id: parseInt(t.id, 10) || i + 1,
+  return data.map((t) => ({
+    id: t.id || t.name?.charAt(0) || '',
     name: t.name,
     role: t.role,
-    avatar: t.avatar || t.name?.charAt(0) || "",
+    avatar: t.avatar || t.name?.charAt(0) || '',
     rating: t.rating ?? 5,
     quote: t.quote,
   }));
@@ -57,8 +57,8 @@ export async function fetchTestimonialsClient(): Promise<Testimonial[]> {
 export async function fetchFAQsClient(): Promise<FAQ[]> {
   const data = await apiGetClient<any[]>("/faqs", { siteId: SITE_ID });
   if (!data || data.length === 0) return [];
-  return data.map((f, i) => ({
-    id: parseInt(f.id, 10) || i + 1,
+  return data.map((f) => ({
+    id: f.id || f.question?.slice(0, 10) || '',
     question: f.question,
     answer: f.answer,
   }));
@@ -72,6 +72,15 @@ export async function fetchSiteContentClient(): Promise<SiteContentGrouped> {
     siteId: SITE_ID,
   });
   return data ?? { settings: {}, contentItems: {} };
+}
+
+// ---------------------------------------------------------------------------
+// Helper: get a setting value by group + key
+// ---------------------------------------------------------------------------
+export function getSettingValue(settings: Record<string, any[]>, group: string, key: string): string {
+  const groupSettings = settings[group] || [];
+  const setting = groupSettings.find((s: any) => s.key === key);
+  return setting?.value || '';
 }
 
 // ---------------------------------------------------------------------------

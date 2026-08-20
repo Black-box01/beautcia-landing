@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GlassCard, SectionHeader } from '@/components/ui';
 import { cn } from '@/lib/utils';
-import { fetchFAQsClient } from '@/lib/cms';
+import { fetchFAQsClient, fetchSiteContentClient, getSettingValue } from '@/lib/cms';
 import type { FAQ } from '@/lib/cms';
 
 const DEFAULT_FAQS: FAQ[] = [
@@ -84,10 +84,27 @@ const FAQItem = ({ question, answer, isOpen, onClick }: FAQItemProps) => (
 export const FAQSection = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const [faqs, setFaqs] = useState<FAQ[]>(DEFAULT_FAQS);
+  const [header, setHeader] = useState({
+    kicker: 'FAQ',
+    title: 'Common Questions from Beauty Professionals',
+    subtitle: 'Everything you need to know about getting paid with Beautcia',
+  });
 
   useEffect(() => {
     fetchFAQsClient().then((data) => {
       if (data.length > 0) setFaqs(data);
+    });
+    fetchSiteContentClient().then((content) => {
+      const kicker = getSettingValue(content.settings, 'faq', 'kicker');
+      const title = getSettingValue(content.settings, 'faq', 'title');
+      const subtitle = getSettingValue(content.settings, 'faq', 'subtitle');
+      if (kicker || title || subtitle) {
+        setHeader((prev) => ({
+          kicker: kicker || prev.kicker,
+          title: title || prev.title,
+          subtitle: subtitle || prev.subtitle,
+        }));
+      }
     });
   }, []);
 
@@ -96,9 +113,9 @@ export const FAQSection = () => {
       <div className="mx-auto relative z-10" style={{ maxWidth: '1200px' }}>
         <div className="flex justify-center mb-[40px]">
           <SectionHeader
-            kicker="FAQ"
-            title="Common Questions from Beauty Professionals"
-            subtitle="Everything you need to know about getting paid with Beautcia"
+            kicker={header.kicker}
+            title={header.title}
+            subtitle={header.subtitle}
           />
         </div>
 
@@ -111,7 +128,7 @@ export const FAQSection = () => {
           transition={{ duration: 0.6, delay: 0.2 }}
         >
           {faqs.map((faq, index) => (
-            <div key={index} className="flex-1 min-w-[320px] max-w-[520px]">
+            <div key={faq.id || index} className="flex-1 min-w-[320px] max-w-[520px]">
               <FAQItem
                 question={faq.question}
                 answer={faq.answer}

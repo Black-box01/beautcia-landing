@@ -1,8 +1,19 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { fetchSiteContentClient, getSettingValue } from '@/lib/cms';
+
+const DEFAULT_FOOTER = {
+  aboutText: 'Get paid before your clients even show up. Beautcia holds payment before every appointment so your money is always protected. The digital infrastructure for beauty professionals.',
+  copyrightText: 'Beautcia',
+  devCreditName: 'Black-Box Tech',
+  devCreditUrl: 'https://blackboxtech.online',
+  devCreditEmail: 'info@blackboxtech.online',
+  devCreditPhone1: '+2348050205349',
+  devCreditPhone2: '+2349024787192',
+};
 
 const FOOTER_LINKS = {
   company: [
@@ -54,6 +65,54 @@ const FOOTER_LINKS = {
 export const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [showAboutModal, setShowAboutModal] = useState(false);
+  const [footer, setFooter] = useState(DEFAULT_FOOTER);
+  const [socialLinks, setSocialLinks] = useState(FOOTER_LINKS.social);
+
+  useEffect(() => {
+    fetchSiteContentClient().then((content) => {
+      // Footer settings
+      const aboutText = getSettingValue(content.settings, 'footer', 'aboutText');
+      const copyrightText = getSettingValue(content.settings, 'footer', 'copyrightText');
+      const devCreditName = getSettingValue(content.settings, 'footer', 'devCreditName');
+      const devCreditUrl = getSettingValue(content.settings, 'footer', 'devCreditUrl');
+      const devCreditEmail = getSettingValue(content.settings, 'footer', 'devCreditEmail');
+      const devCreditPhone1 = getSettingValue(content.settings, 'footer', 'devCreditPhone1');
+      const devCreditPhone2 = getSettingValue(content.settings, 'footer', 'devCreditPhone2');
+      setFooter({
+        aboutText: aboutText || DEFAULT_FOOTER.aboutText,
+        copyrightText: copyrightText || DEFAULT_FOOTER.copyrightText,
+        devCreditName: devCreditName || DEFAULT_FOOTER.devCreditName,
+        devCreditUrl: devCreditUrl || DEFAULT_FOOTER.devCreditUrl,
+        devCreditEmail: devCreditEmail || DEFAULT_FOOTER.devCreditEmail,
+        devCreditPhone1: devCreditPhone1 || DEFAULT_FOOTER.devCreditPhone1,
+        devCreditPhone2: devCreditPhone2 || DEFAULT_FOOTER.devCreditPhone2,
+      });
+      // Social links from CMS
+      const socialSettings = content.settings['social'] || [];
+      if (socialSettings.length > 0) {
+        const socialMap: Record<string, string> = {};
+        for (const s of socialSettings) {
+          socialMap[s.key] = s.value || '';
+        }
+        const platforms = [
+          { key: 'facebookUrl', label: 'Facebook', iconKey: 'facebook' },
+          { key: 'instagramUrl', label: 'Instagram', iconKey: 'instagram' },
+          { key: 'xUrl', label: 'Twitter', iconKey: 'x' },
+          { key: 'tiktokUrl', label: 'TikTok', iconKey: 'tiktok' },
+        ];
+        const updated: typeof FOOTER_LINKS.social = [];
+        for (const p of platforms) {
+          const url = socialMap[p.key];
+          const defaultLink = FOOTER_LINKS.social.find(s => s.label.toLowerCase() === p.label.toLowerCase());
+          const href = url || defaultLink?.href || '';
+          if (href) {
+            updated.push({ label: p.label, href, icon: defaultLink?.icon || FOOTER_LINKS.social[0].icon });
+          }
+        }
+        if (updated.length > 0) setSocialLinks(updated);
+      }
+    });
+  }, []);
 
   const handleAboutClick = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -80,7 +139,7 @@ export const Footer = () => {
                 </h2>
               </Link>
               <p className="text-sm text-gray-600 leading-relaxed mb-4 max-w-sm">
-                Get paid before your clients even show up. Beautcia holds payment before every appointment so your money is always protected. The digital infrastructure for beauty professionals.
+                {footer.aboutText}
               </p>
             </motion.div>
           </div>
@@ -141,7 +200,7 @@ export const Footer = () => {
             <div className="mt-6">
               <h3 className="font-black text-gray-900 mb-4">Follow Us</h3>
               <div className="flex gap-3">
-                {FOOTER_LINKS.social.map((social) => (
+                {socialLinks.map((social) => (
                   <a
                     key={social.label}
                     href={social.href}
@@ -168,7 +227,7 @@ export const Footer = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.4 }}
           >
-            © {currentYear} Beautcia. All rights reserved.
+            © {currentYear} {footer.copyrightText}. All rights reserved.
           </motion.p>
 
           <motion.div
@@ -183,6 +242,42 @@ export const Footer = () => {
             </Link>
           </motion.div>
         </div>
+
+        {/* Developer Credit */}
+        <motion.div
+          className="mt-6 pt-4 text-center"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.4, delay: 0.2 }}
+        >
+          <p className="text-sm text-gray-700 font-medium">
+            Designed and Developed by{' '}
+            <a href={footer.devCreditUrl} target="_blank" rel="noopener noreferrer" className="text-gray-800 hover:text-secondary underline transition-colors font-semibold">
+              {footer.devCreditName}
+            </a>
+            {' | '}
+            <a href={footer.devCreditUrl} target="_blank" rel="noopener noreferrer" className="text-gray-800 hover:text-secondary underline transition-colors font-semibold">
+              {footer.devCreditUrl.replace('https://', '')}
+            </a>
+            {' | '}
+            <a href={`mailto:${footer.devCreditEmail}?subject=${encodeURIComponent('Inquiry from Beautcia')}&body=${encodeURIComponent(`Hello ${footer.devCreditName},
+
+We are reaching out regarding a project. We would love to discuss how you can help us.
+
+Thank you.`)}`} className="text-gray-800 hover:text-secondary underline transition-colors font-semibold">
+              {footer.devCreditEmail}
+            </a>
+            {' | '}
+            <a href={`tel:${footer.devCreditPhone1}`} className="text-gray-800 hover:text-secondary underline transition-colors font-semibold">
+              {footer.devCreditPhone1}
+            </a>
+            {', '}
+            <a href={`tel:${footer.devCreditPhone2}`} className="text-gray-800 hover:text-secondary underline transition-colors font-semibold">
+              {footer.devCreditPhone2}
+            </a>
+          </p>
+        </motion.div>
       </div>
 
       {/* About Us Modal */}

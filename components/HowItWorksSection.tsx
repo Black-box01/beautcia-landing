@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import { GlassCard, SectionHeader, GradientBlob } from '@/components/ui';
 import { gradients } from '@/lib/constants';
 import { cn } from '@/lib/utils';
-import { fetchSiteContentClient, mapContentItemsToSteps } from '@/lib/cms';
+import { fetchSiteContentClient, mapContentItemsToSteps, getSettingValue } from '@/lib/cms';
 
 const DEFAULT_STEPS = [
   {
@@ -85,9 +85,26 @@ const StepCard = ({ step, title, description, index = 0, isMobile }: StepCardPro
 
 export const HowItWorksSection = () => {
   const [steps, setSteps] = useState(DEFAULT_STEPS);
+  const [header, setHeader] = useState({
+    kicker: 'How It Works',
+    title: 'Here is How Beautcia Works',
+    subtitle: 'Get paid before your clients even show up in 3 simple steps',
+  });
 
   useEffect(() => {
     fetchSiteContentClient().then((content) => {
+      // Header settings
+      const kicker = getSettingValue(content.settings, 'how_it_works', 'kicker');
+      const title = getSettingValue(content.settings, 'how_it_works', 'title');
+      const subtitle = getSettingValue(content.settings, 'how_it_works', 'subtitle');
+      if (kicker || title || subtitle) {
+        setHeader((prev) => ({
+          kicker: kicker || prev.kicker,
+          title: title || prev.title,
+          subtitle: subtitle || prev.subtitle,
+        }));
+      }
+      // Steps content items
       const mapped = mapContentItemsToSteps(content.contentItems['how_it_works']);
       if (mapped.length > 0) setSteps(mapped);
     });
@@ -121,9 +138,9 @@ export const HowItWorksSection = () => {
       <div className="mx-auto relative z-10" style={{ maxWidth: '1200px' }}>
         <div className="flex justify-center mb-[60px]">
           <SectionHeader
-            kicker="How It Works"
-            title="Here is How Beautcia Works"
-            subtitle="Get paid before your clients even show up in 3 simple steps"
+            kicker={header.kicker}
+            title={header.title}
+            subtitle={header.subtitle}
           />
         </div>
 

@@ -2,9 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import { GlassCard, SectionHeader, Button } from '@/components/ui';
 import { cn } from '@/lib/utils';
-import { fetchTestimonialsClient } from '@/lib/cms';
+import { fetchTestimonialsClient, getSettingValue, fetchSiteContentClient } from '@/lib/cms';
 import type { Testimonial } from '@/lib/cms';
 
 const DEFAULT_TESTIMONIALS: Testimonial[] = [
@@ -65,10 +66,27 @@ const STEP = CARD_WIDTH + GAP;
 export const TestimonialMarquee = () => {
   const [offset, setOffset] = useState(0);
   const [testimonials, setTestimonials] = useState<Testimonial[]>(DEFAULT_TESTIMONIALS);
+  const [header, setHeader] = useState({
+    kicker: 'Testimonials',
+    title: 'What Beauty Business Owners Are Saying',
+    subtitle: 'Real stories from real beauty professionals who get paid with Beautcia',
+  });
 
   useEffect(() => {
     fetchTestimonialsClient().then((data) => {
       if (data.length > 0) setTestimonials(data);
+    });
+    fetchSiteContentClient().then((content) => {
+      const kicker = getSettingValue(content.settings, 'testimonials', 'kicker');
+      const title = getSettingValue(content.settings, 'testimonials', 'title');
+      const subtitle = getSettingValue(content.settings, 'testimonials', 'subtitle');
+      if (kicker || title || subtitle) {
+        setHeader((prev) => ({
+          kicker: kicker || prev.kicker,
+          title: title || prev.title,
+          subtitle: subtitle || prev.subtitle,
+        }));
+      }
     });
   }, []);
 
@@ -85,9 +103,9 @@ export const TestimonialMarquee = () => {
       <div className="mx-auto relative z-10" style={{ maxWidth: '1200px' }}>
         <div className="flex justify-center mb-[40px]">
           <SectionHeader
-            kicker="Testimonials"
-            title="What Beauty Business Owners Are Saying"
-            subtitle="Real stories from real beauty professionals who get paid with Beautcia"
+            kicker={header.kicker}
+            title={header.title}
+            subtitle={header.subtitle}
           />
         </div>
 
@@ -122,7 +140,7 @@ export const TestimonialMarquee = () => {
             style={{ width: 'max-content' }}
           >
             {/* Original Testimonials */}
-            {[...testimonials, ...testimonials].map((testimonial, index) => (
+            {testimonials.map((testimonial, index) => (
               <div
                 key={`${testimonial.id}-${index}`}
                 className="w-[360px] flex-shrink-0"
@@ -130,9 +148,21 @@ export const TestimonialMarquee = () => {
                 <GlassCard hover={false} className="h-full" style={{ padding: '24px' }}>
                   {/* Avatar & Name */}
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-[38px] h-[38px] rounded-[14px] bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white font-black text-sm">
-                      {testimonial.avatar}
-                    </div>
+                    {testimonial.avatar && (testimonial.avatar.startsWith('http') || testimonial.avatar.startsWith('/')) ? (
+                      <div className="w-[38px] h-[38px] rounded-[14px] overflow-hidden flex-shrink-0">
+                        <Image
+                          src={testimonial.avatar}
+                          alt={testimonial.name}
+                          width={38}
+                          height={38}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-[38px] h-[38px] rounded-[14px] bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white font-black text-sm">
+                        {testimonial.avatar}
+                      </div>
+                    )}
                     <div>
                       <h4 className="text-[13px] font-black text-gray-900">
                         {testimonial.name}
