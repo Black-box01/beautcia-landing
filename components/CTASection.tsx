@@ -2,8 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { SectionHeader, Button, GradientBlob } from '@/components/ui';
-import { gradients } from '@/lib/constants';
+import { SectionHeader, Button } from '@/components/ui';
 import { fetchSiteContentClient, getSettingValue } from '@/lib/cms';
 import { captureLead } from '@/lib/tracking';
 
@@ -41,27 +40,7 @@ export const CTASection = () => {
   };
 
   return (
-    <section className="relative overflow-hidden" style={{ padding: '50px' }}>
-      {/* Background Gradient */}
-      <div 
-        className="absolute inset-0"
-        style={{ background: gradients.decorative.cta }}
-      />
-
-      {/* Decorative Blobs */}
-      <GradientBlob 
-        size="large" 
-        color="gold" 
-        position={{ top: '-20%', left: '20%' }} 
-        opacity={0.6}
-      />
-      <GradientBlob 
-        size="medium" 
-        color="lightGold" 
-        position={{ bottom: '-10%', right: '20%' }} 
-        opacity={0.5}
-      />
-
+    <section className="relative w-full overflow-hidden" style={{ padding: '50px', background: '#FFFFFF' }}>
       <div className="mx-auto relative z-10" style={{ maxWidth: '1200px' }}>
         <motion.div
           className="flex flex-col items-center text-center"
@@ -134,12 +113,12 @@ export const CTASection = () => {
           >
             <div style={{ width: '100%', maxWidth: '500px' }}>
               {submitted ? (
-                <p style={{ color: '#fff', fontSize: '1rem', fontWeight: 600, textAlign: 'center', padding: '12px 0' }}>
+                <p style={{ color: '#000', fontSize: '1rem', fontWeight: 600, textAlign: 'center', padding: '12px 0' }}>
                   Thank you! We'll be in touch soon.
                 </p>
               ) : (
                 <>
-                  <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.9rem', textAlign: 'center', marginBottom: '12px' }}>
+                  <p style={{ color: '#374151', fontSize: '0.9rem', textAlign: 'center', marginBottom: '12px' }}>
                     Enter your email to get started
                   </p>
                   <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '10px', width: '100%' }}>
@@ -153,9 +132,9 @@ export const CTASection = () => {
                         flex: 1,
                         padding: '14px 18px',
                         borderRadius: '12px',
-                        border: '1px solid rgba(255,255,255,0.2)',
-                        background: 'rgba(255,255,255,0.1)',
-                        color: '#fff',
+                        border: '1px solid #D1D5DB',
+                        background: '#F9FAFB',
+                        color: '#000',
                         fontSize: '0.95rem',
                         outline: 'none',
                       }}

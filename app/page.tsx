@@ -13,8 +13,6 @@ export default function Home() {
     <>
       <HeroSection />
       {/* <div className="h-[34px] md:h-[68px]" /> */}
-      <CTASection />
-      {/* <div className="h-[34px] md:h-[68px]" /> */}
       <FeaturesSection />
       {/* <div className="h-[34px] md:h-[68px]" /> */}
       <HowItWorksSection />
@@ -23,6 +21,7 @@ export default function Home() {
       {/* <div className="h-[34px] md:h-[68px]" /> */}
       <FAQSection />
       {/* <div className="h-[34px] md:h-[68px]" /> */}
+      <CTASection />
       <Footer />
     </>
   );

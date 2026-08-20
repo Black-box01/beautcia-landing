@@ -79,7 +79,7 @@ export const HeroSection = () => {
   };
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden" style={{ padding: '30px' }}>
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden" style={{ padding: '30px' }}>
       {/* Background Gradient */}
       <div 
         className="absolute inset-0"

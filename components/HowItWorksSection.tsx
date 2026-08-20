@@ -112,7 +112,7 @@ export const HowItWorksSection = () => {
 
   return (
     <section 
-      className="relative overflow-hidden"
+      className="relative w-full overflow-hidden"
       style={{ padding: '80px 24px' }}
     >
       {/* Background Gradient */}

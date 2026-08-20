@@ -120,7 +120,7 @@ export const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-white to-gray-50 border-t border-gray-200" style={{ padding: '50px' }}>
+    <footer className="relative w-full bg-gradient-to-b from-white to-gray-50 border-t border-gray-200" style={{ padding: '50px' }}>
       <div className="mx-auto" style={{ maxWidth: '1200px' }}>
         {/* Main Footer Content */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">

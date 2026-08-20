@@ -141,7 +141,7 @@ export const FeaturesSection = () => {
   }, []);
   return (
     <section 
-      className="relative overflow-hidden"
+      className="relative w-full overflow-hidden"
       style={{ padding: '50px' }}
     >
       {/* Background Gradient */}

@@ -109,7 +109,7 @@ export const FAQSection = () => {
   }, []);
 
   return (
-    <section className="relative overflow-hidden" style={{ padding: '50px' }}>
+    <section className="relative w-full overflow-hidden" style={{ padding: '50px' }}>
       <div className="mx-auto relative z-10" style={{ maxWidth: '1200px' }}>
         <div className="flex justify-center mb-[40px]">
           <SectionHeader
