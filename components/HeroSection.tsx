@@ -6,7 +6,8 @@ import { SectionHeader, GradientBlob, Button } from '@/components/ui';
 import { animations, components, gradients } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { Briefcase, Users } from 'lucide-react';
-import { fetchSiteContentClient, getSettingValue } from '@/lib/cms';
+import { fetchSiteContentClient, getSettingValue, fetchTestimonialsClient } from '@/lib/cms';
+import type { Testimonial } from '@/lib/cms';
 
 // Default values matching actual vendor landing content
 const DEFAULTS = {
@@ -32,6 +33,7 @@ export const HeroSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFloating, setIsFloating] = useState(true);
   const [content, setContent] = useState(DEFAULTS);
+  const [heroTestimonial, setHeroTestimonial] = useState<Testimonial | null>(null);
 
   // Fetch hero content from CMS
   useEffect(() => {
@@ -45,6 +47,12 @@ export const HeroSection = () => {
           headline: headline || DEFAULTS.headline,
           lead: lead || DEFAULTS.lead,
         });
+      }
+    });
+    // Fetch first testimonial for hero section
+    fetchTestimonialsClient().then((data) => {
+      if (data.length > 0) {
+        setHeroTestimonial(data[0]);
       }
     });
   }, []);
@@ -200,6 +208,7 @@ export const HeroSection = () => {
             </div>
 
             {/* Testimonial Card */}
+            {heroTestimonial && (
             <div 
               className="mt-6 p-5 rounded-2xl backdrop-blur-md border"
               style={{
@@ -212,7 +221,7 @@ export const HeroSection = () => {
               {/* Stars */}
               <div className="flex gap-1 mb-3">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <svg key={star} className="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
+                  <svg key={star} className={`w-5 h-5 ${star <= heroTestimonial.rating ? 'text-yellow-500' : 'text-gray-300'}`} fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                 ))}
@@ -220,20 +229,27 @@ export const HeroSection = () => {
               
               {/* Quote */}
               <p className="text-sm font-bold leading-relaxed text-gray-800 mb-4 italic">
-                "Before Beautcia I was losing at least two bookings a week. Now my customers pay before I even pick up my kit. I have not had a no-show since I joined."
+                &ldquo;{heroTestimonial.quote}&rdquo;
               </p>
               
               {/* Author */}
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white font-black text-sm">
-                  AO
-                </div>
+                {heroTestimonial.avatar && (heroTestimonial.avatar.startsWith('http') || heroTestimonial.avatar.startsWith('/')) ? (
+                  <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+                    <img src={heroTestimonial.avatar} alt={heroTestimonial.name} className="w-full h-full object-cover" />
+                  </div>
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white font-black text-sm">
+                    {heroTestimonial.avatar || heroTestimonial.name?.charAt(0) || '?'}
+                  </div>
+                )}
                 <div>
-                  <p className="text-sm font-black text-gray-900">Amara O.</p>
-                  <p className="text-xs font-bold text-gray-600">Makeup Artist, Lagos</p>
+                  <p className="text-sm font-black text-gray-900">{heroTestimonial.name}</p>
+                  <p className="text-xs font-bold text-gray-600">{heroTestimonial.role}</p>
                 </div>
               </div>
             </div>
+            )}
           </motion.div>
 
           {/* Right Column - 3D Carousel */}
