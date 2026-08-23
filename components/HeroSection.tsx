@@ -6,14 +6,20 @@ import { SectionHeader, GradientBlob, Button } from '@/components/ui';
 import { animations, components, gradients } from '@/lib/constants';
 import { cn } from '@/lib/utils';
 import { Briefcase, Users } from 'lucide-react';
-import { fetchSiteContentClient, getSettingValue, fetchTestimonialsClient } from '@/lib/cms';
-import type { Testimonial } from '@/lib/cms';
+import { fetchSiteContentClient, getSettingValue } from '@/lib/cms';
 
 // Default values matching actual vendor landing content
 const DEFAULTS = {
   eyebrow: 'Get Paid Before Your Clients Even Show Up',
   headline: 'Stop Losing Money to No-Shows & Cancellations',
   lead: 'Beautcia holds payment before every appointment so your money is always protected. Get booked, get paid, and let new customers find you\u2014 all in ONE app.',
+};
+
+const TRUST_DEFAULTS = {
+  text: '',
+  stars: '5',
+  name: '',
+  image: '',
 };
 
 // Sample preview images - using carousel images from public folder
@@ -33,7 +39,7 @@ export const HeroSection = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFloating, setIsFloating] = useState(true);
   const [content, setContent] = useState(DEFAULTS);
-  const [heroTestimonial, setHeroTestimonial] = useState<Testimonial | null>(null);
+  const [trustBadge, setTrustBadge] = useState(TRUST_DEFAULTS);
 
   // Fetch hero content from CMS
   useEffect(() => {
@@ -48,11 +54,18 @@ export const HeroSection = () => {
           lead: lead || DEFAULTS.lead,
         });
       }
-    });
-    // Fetch first testimonial for hero section
-    fetchTestimonialsClient().then((data) => {
-      if (data.length > 0) {
-        setHeroTestimonial(data[0]);
+      // Fetch trust badge settings
+      const trustText = getSettingValue(c.settings, 'hero', 'trust_text');
+      const trustStars = getSettingValue(c.settings, 'hero', 'trust_stars');
+      const trustName = getSettingValue(c.settings, 'hero', 'trust_name');
+      const trustImage = getSettingValue(c.settings, 'hero', 'trust_image');
+      if (trustText || trustName) {
+        setTrustBadge({
+          text: trustText || TRUST_DEFAULTS.text,
+          stars: trustStars || TRUST_DEFAULTS.stars,
+          name: trustName || TRUST_DEFAULTS.name,
+          image: trustImage || TRUST_DEFAULTS.image,
+        });
       }
     });
   }, []);
@@ -207,8 +220,8 @@ export const HeroSection = () => {
               </a>
             </div>
 
-            {/* Testimonial Card */}
-            {heroTestimonial && (
+            {/* Trust Badge Card */}
+            {trustBadge.text && trustBadge.name && (
             <div 
               className="mt-6 p-5 rounded-2xl backdrop-blur-md border"
               style={{
@@ -221,7 +234,7 @@ export const HeroSection = () => {
               {/* Stars */}
               <div className="flex gap-1 mb-3">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <svg key={star} className={`w-5 h-5 ${star <= heroTestimonial.rating ? 'text-yellow-500' : 'text-gray-300'}`} fill="currentColor" viewBox="0 0 20 20">
+                  <svg key={star} className={`w-5 h-5 ${star <= parseInt(trustBadge.stars || '5') ? 'text-yellow-500' : 'text-gray-300'}`} fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                 ))}
@@ -229,23 +242,22 @@ export const HeroSection = () => {
               
               {/* Quote */}
               <p className="text-sm font-bold leading-relaxed text-gray-800 mb-4 italic">
-                &ldquo;{heroTestimonial.quote}&rdquo;
+                &ldquo;{trustBadge.text}&rdquo;
               </p>
               
               {/* Author */}
               <div className="flex items-center gap-3">
-                {heroTestimonial.avatar && (heroTestimonial.avatar.startsWith('http') || heroTestimonial.avatar.startsWith('/')) ? (
+                {trustBadge.image ? (
                   <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
-                    <img src={heroTestimonial.avatar} alt={heroTestimonial.name} className="w-full h-full object-cover" />
+                    <img src={trustBadge.image} alt={trustBadge.name} className="w-full h-full object-cover" />
                   </div>
                 ) : (
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-accent flex items-center justify-center text-white font-black text-sm">
-                    {heroTestimonial.avatar || heroTestimonial.name?.charAt(0) || '?'}
+                    {trustBadge.name?.charAt(0) || '?'}
                   </div>
                 )}
                 <div>
-                  <p className="text-sm font-black text-gray-900">{heroTestimonial.name}</p>
-                  <p className="text-xs font-bold text-gray-600">{heroTestimonial.role}</p>
+                  <p className="text-sm font-black text-gray-900">{trustBadge.name}</p>
                 </div>
               </div>
             </div>
