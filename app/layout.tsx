@@ -117,8 +117,9 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* Microsoft Clarity Code */}
-        <Script id="clarity" strategy="lazyOnload">
+        {/* Microsoft Clarity Code — id must not be "clarity": the id creates a
+            global window.clarity element reference that shadows Clarity's queue function. */}
+        <Script id="ms-clarity" strategy="afterInteractive">
           {`
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
